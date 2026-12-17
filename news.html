@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>أخبار وتوعية | عيادة البسمة لتقويم وزراعة الأسنان - الفشن</title>
+<meta content="مواضيع توعية عن صحة الفم والأسنان وأخبار عيادة البسمة في الفشن، بني سويف." name="description"/>
+<meta content="#0B4BD8" name="theme-color"/>
+<link href="./clinic-favicon.ico" rel="icon" sizes="16x16 32x32 48x48" type="image/x-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&amp;display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+:root{--brand:#0B4BD8;--navy:#071C4D;--sky:#EAF2FF;--sky-2:#D6E6FF;--ink:#0D1B33;--muted:#5B6C8C;--line:#DDE7F7;--radius:20px;--shadow:0 10px 30px rgba(9,32,84,.08);--shadow-lg:0 24px 60px rgba(9,32,84,.14)}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;background:#F6F9FF;color:var(--ink);line-height:1.75;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.site-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 4px 12px rgba(11,75,216,.22)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt strong{font-size:16px;font-weight:800}
+.brand-txt span{font-size:11.5px;color:var(--muted);font-weight:600}
+.back{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;background:var(--sky);color:var(--brand);font-weight:800;font-size:14px;padding:10px 16px;border-radius:14px}
+.page{padding:34px 0 56px}
+.page-head{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--brand);background:var(--sky);padding:6px 14px;border-radius:999px;align-self:flex-start}
+.page-head h1{font-size:clamp(24px,6vw,34px);font-weight:900;letter-spacing:-.4px}
+.page-head p{color:var(--muted);font-size:15px;max-width:58ch}
+.news-grid{display:grid;gap:14px}
+.news-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.news-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.news-card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--sky)}
+.news-card .n-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.news-date{align-self:flex-start;font-size:12.5px;font-weight:800;color:var(--brand);background:var(--sky);border-radius:999px;padding:4px 11px}
+.news-card h3{font-size:17px;font-weight:800;line-height:1.55}
+.news-card p{font-size:14px;color:var(--muted);line-height:1.7}
+.news-more{margin-top:auto;font-size:13.5px;font-weight:800;color:var(--brand)}
+.news-empty{display:flex;flex-direction:column;gap:6px;background:var(--sky);border:1px dashed var(--sky-2);border-radius:18px;padding:22px 20px;color:#2C3E63}
+.news-empty b{font-size:16px;font-weight:800}
+.news-empty span{font-size:14px;color:var(--muted)}
+.foot{margin-top:30px;background:#08183A;color:#CFE0FF}
+.foot-bottom{padding:18px 0;font-size:13px;text-align:center}
+@media(min-width:780px){.news-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media(max-width:520px){.brand-txt{display:none!important}}
+</style>
+</head>
+<body>
+<header class="site-head">
+<div class="wrap head-in">
+<a class="brand" href="./index.html">
+<img alt="لوجو عيادة البسمة" data-photo="logo" height="112" src="./clinic-brand.webp" width="112"/>
+<span class="brand-txt"><strong>عيادة البسمة</strong><span>لتقويم وزراعة الأسنان</span></span>
+</a>
+<a class="back" href="./index.html">الرئيسية</a>
+</div>
+</header>
+<main class="page">
+<div class="wrap">
+<div class="page-head">
+<span class="eyebrow">أخبار وتوعية</span>
+<h1>أخبار العيادة وتوعية الأسنان</h1>
+<p>مواضيع قصيرة عن صحة الفم والأسنان، وكل جديد في العيادة.</p>
+</div>
+<div class="news-grid" id="news-grid"></div>
+<div class="news-empty" id="news-empty" hidden><b>لسه مفيش مواضيع منشورة</b><span>أول موضوع هيظهر هنا أول ما العيادة تنشر.</span></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap foot-bottom">عيادة البسمة لتقويم وزراعة الأسنان - الفشن، بني سويف</div></footer>
+<script src="./news.js"></script>
+<script>
+(function () {
+  'use strict';
+  var grid = document.getElementById('news-grid');
+  var empty = document.getElementById('news-empty');
+  fetch('./news.json', {cache: 'no-store'})
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (posts) {
+      var list = (Array.isArray(posts) ? posts : []).filter(function (p) { return p && p.title; });
+      if (!list.length) { empty.hidden = false; return; }
+      ClinicNews.sortPosts(list).forEach(function (post) { grid.appendChild(ClinicNews.card(post)); });
+    })
+    .catch(function () { empty.hidden = false; });
+})();
+</script>
+</body>
+</html>

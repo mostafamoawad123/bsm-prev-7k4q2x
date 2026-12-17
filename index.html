@@ -68,6 +68,19 @@ button{font-family:inherit}
 .hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
 .hero-facts li{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;color:#2C3E63;white-space:nowrap;flex:0 0 auto;line-height:1.2}
 .hero-facts svg{width:16px;height:16px;color:var(--brand);flex:none}
+.news-grid{display:grid;gap:14px}
+.news-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.news-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.news-card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--sky)}
+.news-card .n-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.news-date{align-self:flex-start;font-size:12.5px;font-weight:800;color:var(--brand);background:var(--sky);border-radius:999px;padding:4px 11px}
+.news-card h3{font-size:17px;font-weight:800;line-height:1.55}
+.news-card p{font-size:14px;color:var(--muted);line-height:1.7}
+.news-more{margin-top:auto;font-size:13.5px;font-weight:800;color:var(--brand)}
+.news-all{margin-top:18px;display:inline-flex;width:auto}
+.news-empty{display:flex;flex-direction:column;gap:6px;background:var(--sky);border:1px dashed var(--sky-2);border-radius:18px;padding:22px 20px;color:#2C3E63}
+.news-empty b{font-size:16px;font-weight:800}
+.news-empty span{font-size:14px;color:var(--muted)}
 .hero-media{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:16/11;background:#DCE8FF}
 .hero-media img{width:100%;height:100%;object-fit:cover}
 /* about */
@@ -204,6 +217,7 @@ button{font-family:inherit}
   .about-grid{grid-template-columns:1.05fr .95fr;align-items:center}
   .loc-grid{grid-template-columns:1fr 1fr;align-items:stretch}
   .foot-grid{grid-template-columns:1.4fr 1fr 1fr auto;align-items:start}
+  .news-grid{grid-template-columns:repeat(3,1fr);gap:18px}
   .form{grid-template-columns:1fr 1fr}
   .form .full{grid-column:1/-1}
   .section{padding:76px 0}
@@ -371,7 +385,7 @@ section + section{border-top:1px solid rgba(221,231,247,.75)}
 .foot{padding-top:clamp(32px,4vw,48px)}
 </style>
 </head>
-<body data-preview-version="14">
+<body data-preview-version="15">
 <a class="skip" href="#main">انتقل للمحتوى</a>
 <header class="site-head" id="top"><div class="wrap head-in">
 <a aria-label="عيادة البسمة - الرئيسية" class="brand" href="#top">
@@ -383,6 +397,7 @@ section + section{border-top:1px solid rgba(221,231,247,.75)}
 <a href="#services">الخدمات</a>
 <a href="#doctors">الأطباء</a>
 <a href="#hours">المواعيد</a>
+<a href="#news">أخبار وتوعية</a>
 <a href="#contact">تواصل معنا</a>
 </nav>
 <a class="head-cta" href="#booking">اطلب موعد</a>
@@ -531,7 +546,7 @@ section + section{border-top:1px solid rgba(221,231,247,.75)}
 </figcaption></figure>
 </div>
 </div>
-</section><section class="section review-section" id="reviews"><div class="wrap"><div class="section-head"><span class="eyebrow">آراء المرضى</span><h2>تجارب مع العيادة</h2></div><div class="about-card"><p>مفيش تقييمات منشورة في النسخة دي. القسم هيتحدّث بعد اعتماد تقييمات حقيقية.</p></div></div></section><section class="section" id="faq">
+</section><section class="section review-section" id="reviews"><div class="wrap"><div class="section-head"><span class="eyebrow">آراء المرضى</span><h2>تجارب مع العيادة</h2></div><div class="about-card"><p>مفيش تقييمات منشورة في النسخة دي. القسم هيتحدّث بعد اعتماد تقييمات حقيقية.</p></div></div></section><section class="section" id="news" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap"><div class="section-head"><span class="eyebrow">أخبار وتوعية</span><h2>أخبار العيادة وتوعية الأسنان</h2><p>مواضيع قصيرة عن صحة الفم والأسنان، وكل جديد في العيادة.</p></div><div class="news-grid" id="news-grid"></div><div class="news-empty" id="news-empty" hidden><b>لسه مفيش مواضيع منشورة</b><span>أول موضوع هيظهر هنا أول ما العيادة تنشر.</span></div><a class="btn btn-call news-all" href="./news.html">كل الأخبار</a></div></section><section class="section" id="faq">
 <div class="wrap">
 <div class="section-head reveal">
 <span class="eyebrow">أسئلة شائعة</span>
@@ -574,13 +589,16 @@ section + section{border-top:1px solid rgba(221,231,247,.75)}
 <svg aria-hidden="true" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"></path></svg></a>
 </div></div>
 <div><h2>الخدمات</h2><ul><li><a href="#services">تقويم الأسنان</a></li><li><a href="#services">زراعة الأسنان</a></li></ul></div>
-<div><h2>روابط سريعة</h2><ul><li><a href="#booking">اطلب موعد</a></li><li><a href="tel:+201013430546">اتصل بالعيادة <bdi>01013430546</bdi></a></li><li><a href="#location">الموقع والاتجاهات</a></li><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="https://www.facebook.com/profile.php?id=100064147050756" rel="noopener noreferrer" target="_blank">صفحتنا على فيسبوك</a></li></ul></div>
+<div><h2>روابط سريعة</h2><ul><li><a href="#booking">اطلب موعد</a></li><li><a href="tel:+201013430546">اتصل بالعيادة <bdi>01013430546</bdi></a></li><li><a href="#location">الموقع والاتجاهات</a></li><li><a href="#news">أخبار وتوعية</a></li>
+<li><a href="./news.html">كل الأخبار</a></li>
+<li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="https://www.facebook.com/profile.php?id=100064147050756" rel="noopener noreferrer" target="_blank">صفحتنا على فيسبوك</a></li></ul></div>
 </div>
 <div class="wrap foot-bottom">عيادة البسمة لتقويم وزراعة الأسنان - الفشن، بني سويف</div>
 </footer>
 <a aria-label="اطلب موعد" class="fab" href="#booking" id="fab">
 <svg aria-hidden="true" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.34-1.4c1.44.78 3.06 1.2 4.7 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.47 2 12.04 2zm5.75 13.98c-.24.68-1.4 1.3-1.93 1.35-.53.06-1.02.08-1.76-.11-.44-.11-1.02-.3-1.76-.6-3.1-1.34-5.13-4.47-5.28-4.68-.16-.2-1.27-1.7-1.27-3.24 0-1.54.8-2.3 1.09-2.6.28-.3.62-.38.83-.38.2 0 .41 0 .59.01.19.01.44-.07.69.52.24.6.83 2.06.9 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.75 1.24 1.61 2.01 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.3.39-.24.66-.14.27.1 1.72.81 2.01.96.3.15.5.22.57.34.07.13.07.75-.17 1.44z"></path></svg>
 </a>
+<script src="./news.js"></script>
 <script>
 (() => {
   'use strict';
@@ -829,6 +847,18 @@ section + section{border-top:1px solid rgba(221,231,247,.75)}
       };
     });
   }
+
+  fetch('./news.json', {cache: 'no-store'})
+    .then((response) => (response.ok ? response.json() : []))
+    .then((posts) => {
+      const grid = $('#news-grid');
+      const empty = $('#news-empty');
+      const list = (Array.isArray(posts) ? posts : []).filter((p) => p && p.title);
+      if (!grid) return;
+      if (!list.length) { if (empty) empty.hidden = false; return; }
+      ClinicNews.sortPosts(list).slice(0, 3).forEach((post) => grid.appendChild(ClinicNews.card(post)));
+    })
+    .catch(() => { const empty = $('#news-empty'); if (empty) empty.hidden = false; });
 
   fetch('./clinic.json', {cache: 'no-store'})
     .then((response) => (response.ok ? response.json() : null))

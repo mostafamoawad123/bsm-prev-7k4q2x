@@ -236,6 +236,38 @@ content:
             options:
               media: images
 
+  - name: news
+    label: الأخبار والتوعية
+    icon: News
+    type: file
+    path: news.json
+    list: true
+    fields:
+      - name: title
+        label: عنوان الموضوع
+        type: string
+        required: true
+        description: 'اكتب عنوان واضح وقصير.'
+      - name: date
+        label: التاريخ
+        type: date
+        required: true
+      - name: summary
+        label: ملخص قصير
+        type: text
+        required: true
+        description: 'سطر أو سطرين يظهروا تحت العنوان في القائمة.'
+      - name: cover
+        label: صورة الغلاف (اختياري)
+        type: image
+        options:
+          media: images
+      - name: body
+        label: الموضوع كامل
+        type: text
+        required: true
+        description: 'سطر فاضي بين كل فقرة. أي سطر يبدأ بـ - يظهر كنقطة في قائمة.'
+
 settings:
   content:
     merge: true

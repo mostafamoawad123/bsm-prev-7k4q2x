@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>موضوع | عيادة البسمة - الفشن</title>
+<meta content="موضوع من أخبار وتوعية عيادة البسمة في الفشن، بني سويف." name="description"/>
+<meta content="noindex, follow" name="robots"/>
+<meta content="#0B4BD8" name="theme-color"/>
+<link href="./clinic-favicon.ico" rel="icon" sizes="16x16 32x32 48x48" type="image/x-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&amp;display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+:root{--brand:#0B4BD8;--navy:#071C4D;--sky:#EAF2FF;--sky-2:#D6E6FF;--ink:#0D1B33;--muted:#5B6C8C;--line:#DDE7F7;--shadow:0 10px 30px rgba(9,32,84,.08)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;background:#F6F9FF;color:var(--ink);line-height:1.85;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.wrap{width:min(760px,100% - 32px);margin-inline:auto}
+.site-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 4px 12px rgba(11,75,216,.22)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt strong{font-size:16px;font-weight:800}
+.brand-txt span{font-size:11.5px;color:var(--muted);font-weight:600}
+.back{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;background:var(--sky);color:var(--brand);font-weight:800;font-size:14px;padding:10px 16px;border-radius:14px}
+.article{padding:26px 0 44px}
+.article-head{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.news-date{align-self:flex-start;font-size:12.5px;font-weight:800;color:var(--brand);background:var(--sky);border-radius:999px;padding:4px 12px}
+.article-head h1{font-size:clamp(23px,5.6vw,32px);font-weight:900;line-height:1.45;letter-spacing:-.3px}
+.cover{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);background:var(--sky);margin-bottom:18px}
+.prose{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px 20px 24px}
+.prose p{font-size:15.5px;color:#22314F;margin-bottom:14px}
+.prose p:last-child{margin-bottom:0}
+.prose h2{font-size:18px;font-weight:800;margin:6px 0 10px}
+.prose .post-list{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.prose .post-list li{position:relative;padding-inline-start:20px;font-size:15.5px;color:#22314F}
+.prose .post-list li::before{content:"";position:absolute;inset-inline-start:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14.5px;padding:13px 20px;border-radius:15px;border:1px solid transparent}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 12px 26px rgba(11,75,216,.24)}
+.btn-call{background:#fff;color:var(--brand);border-color:var(--sky-2)}
+.missing{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.missing b{font-size:17px;font-weight:800}
+.missing span{color:var(--muted);font-size:14.5px}
+.foot{margin-top:24px;background:#08183A;color:#CFE0FF}
+.foot-bottom{padding:18px 0;font-size:13px;text-align:center}
+@media(max-width:520px){.brand-txt{display:none!important}.prose{padding:16px 16px 20px}}
+</style>
+</head>
+<body>
+<header class="site-head">
+<div class="wrap head-in">
+<a class="brand" href="./index.html">
+<img alt="لوجو عيادة البسمة" data-photo="logo" height="112" src="./clinic-brand.webp" width="112"/>
+<span class="brand-txt"><strong>عيادة البسمة</strong><span>لتقويم وزراعة الأسنان</span></span>
+</a>
+<a class="back" href="./news.html">كل الأخبار</a>
+</div>
+</header>
+<main class="article">
+<div class="wrap" id="post"></div>
+</main>
+<footer class="foot"><div class="wrap foot-bottom">عيادة البسمة لتقويم وزراعة الأسنان - الفشن، بني سويف</div></footer>
+<script src="./news.js"></script>
+<script>
+(function () {
+  'use strict';
+  var host = document.getElementById('post');
+  var slug = new URLSearchParams(location.search).get('p') || '';
+
+  function missing() {
+    var box = document.createElement('div');
+    box.className = 'missing';
+    var b = document.createElement('b');
+    b.textContent = 'الموضوع مش موجود';
+    var s = document.createElement('span');
+    s.textContent = 'يمكن اللينك قديم أو الموضوع اتشال. تشوف كل المواضيع المنشورة من هنا.';
+    var a = document.createElement('a');
+    a.className = 'btn btn-call';
+    a.href = './news.html';
+    a.textContent = 'كل الأخبار';
+    box.appendChild(b); box.appendChild(s); box.appendChild(a);
+    host.appendChild(box);
+    document.title = 'الموضوع مش موجود | عيادة البسمة';
+  }
+
+  fetch('./news.json', {cache: 'no-store'})
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (posts) {
+      var list = (Array.isArray(posts) ? posts : []).filter(function (p) { return p && p.title; });
+      var post = list.filter(function (p) { return ClinicNews.slugify(p.title) === slug; })[0];
+      if (!post) { missing(); return; }
+
+      document.title = post.title + ' | عيادة البسمة';
+      var desc = document.querySelector('meta[name=description]');
+      if (desc && post.summary) desc.setAttribute('content', post.summary);
+      var robots = document.querySelector('meta[name=robots]');
+      if (robots) robots.remove();
+
+      var head = document.createElement('div');
+      head.className = 'article-head';
+      var date = document.createElement('span');
+      date.className = 'news-date';
+      date.textContent = ClinicNews.formatDate(post.date);
+      head.appendChild(date);
+      var h1 = document.createElement('h1');
+      h1.textContent = post.title;
+      head.appendChild(h1);
+      host.appendChild(head);
+
+      if (post.cover) {
+        var img = document.createElement('img');
+        img.className = 'cover';
+        img.alt = '';
+        img.src = ClinicNews.webSafe(post.cover);
+        img.onerror = function () {
+          img.onerror = null;
+          var original = ClinicNews.withDot(post.cover);
+          if (img.getAttribute('src') !== original) img.setAttribute('src', original);
+          else img.remove();
+        };
+        host.appendChild(img);
+      }
+
+      var prose = document.createElement('div');
+      prose.className = 'prose';
+      ClinicNews.renderBody(post.body || post.summary || '', prose);
+      host.appendChild(prose);
+
+      var actions = document.createElement('div');
+      actions.className = 'actions';
+      var book = document.createElement('a');
+      book.className = 'btn btn-primary';
+      book.href = './index.html#booking';
+      book.textContent = 'اطلب موعد';
+      var all = document.createElement('a');
+      all.className = 'btn btn-call';
+      all.href = './news.html';
+      all.textContent = 'كل الأخبار';
+      actions.appendChild(book); actions.appendChild(all);
+      host.appendChild(actions);
+    })
+    .catch(function () { missing(); });
+})();
+</script>
+</body>
+</html>
