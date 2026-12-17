@@ -297,9 +297,15 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 #location .loc-grid{grid-template-columns:minmax(0,1fr)}
 #location .loc-card{align-self:start}
 @media(min-width:780px){#location .loc-grid{grid-template-columns:minmax(0,.83fr) minmax(0,1.34fr);align-items:start}}
+
+.btn-fb{background:#1877F2;color:#fff;box-shadow:0 12px 26px rgba(24,119,242,.28)}
+.btn-fb:hover{background:#0f65d6;color:#fff}
+.btn-fb svg{width:18px;height:18px;flex:0 0 auto}
+.foot-brand + .socials{margin-top:14px}
+.socials a:hover{background:rgba(255,255,255,.2)}
 </style>
 </head>
-<body data-preview-version="6">
+<body data-preview-version="7">
 <a class="skip" href="#main">انتقل للمحتوى</a><div class="ribbon">نسخة تجريبية للعرض فقط · المواعيد بتأكيد العيادة</div>
 <header class="site-head" id="top">
 <div class="wrap head-in">
@@ -437,7 +443,9 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 <p>العنوان والمعالم اللي تساعدك توصل للعيادة.</p>
 </div>
 <div class="loc-grid">
-<div class="loc-card reveal"><div class="loc-line"><div><b>المنطقة</b><span>الفشن، بني سويف</span></div></div><div class="loc-line"><div><b>العنوان</b><span>الفشن، شارع الإبراهيمية، برج السنوسي، بجوار بنك مصر وموقف مغاغة، الدور الرابع</span></div></div><div class="loc-line"><div><b>هاتف وواتساب الحجز</b><a class="contact-number" href="tel:+201013430546"><bdi>01013430546</bdi></a><a class="contact-number" href="https://wa.me/201013430546" rel="noreferrer">واتساب العيادة</a></div></div><div class="loc-actions"><a class="btn btn-call" href="https://wa.me/201013430546" rel="noreferrer">اسأل العيادة عن الاتجاهات</a></div></div>
+<div class="loc-card reveal"><div class="loc-line"><div><b>المنطقة</b><span>الفشن، بني سويف</span></div></div><div class="loc-line"><div><b>العنوان</b><span>الفشن، شارع الإبراهيمية، برج السنوسي، بجوار بنك مصر وموقف مغاغة، الدور الرابع</span></div></div><div class="loc-line"><div><b>هاتف وواتساب الحجز</b><a class="contact-number" href="tel:+201013430546"><bdi>01013430546</bdi></a><a class="contact-number" href="https://wa.me/201013430546" rel="noreferrer">واتساب العيادة</a></div></div><div class="loc-actions"><a class="btn btn-call" href="https://wa.me/201013430546" rel="noreferrer">اسأل العيادة عن الاتجاهات</a><a aria-label="صفحة عيادة البسمة على فيسبوك (تفتح في تاب جديد)" class="btn btn-fb" href="https://www.facebook.com/profile.php?id=100064147050756" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"></path></svg>
+<span>فيسبوك العيادة</span></a></div></div>
 <figure aria-labelledby="directions-caption" class="directions-graphic">
 <img alt="صورة توضح موقع عيادة البسمة بين موقف مغاغة وبنك مصر على شارع الإبراهيمية." decoding="async" height="793" loading="lazy" sizes="(min-width: 1160px) 690px, (min-width: 780px) 60vw, calc(100vw - 32px)" src="./clinic-directions.webp" srcset="./clinic-directions-680.webp 680w, ./clinic-directions.webp 1250w" width="1250"/>
 <figcaption class="directions-caption" id="directions-caption">
@@ -485,9 +493,12 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 <div><b>عيادة البسمة</b><span>لتقويم وزراعة الأسنان</span></div>
 </div>
 <ul style="margin-top:16px"><li>الفشن، بني سويف</li><li>نسخة تجريبية للعرض فقط</li></ul>
-</div>
+<div class="socials">
+<a aria-label="صفحة عيادة البسمة على فيسبوك" href="https://www.facebook.com/profile.php?id=100064147050756" rel="noopener noreferrer" target="_blank" title="فيسبوك">
+<svg aria-hidden="true" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"></path></svg></a>
+</div></div>
 <div><h2>الخدمات</h2><ul><li><a href="#services">تقويم الأسنان</a></li><li><a href="#services">زراعة الأسنان</a></li></ul></div>
-<div><h2>روابط سريعة</h2><ul><li><a href="#booking">اطلب موعد</a></li><li><a href="tel:+201013430546">اتصل بالعيادة <bdi>01013430546</bdi></a></li><li><a href="#location">الموقع والاتجاهات</a></li><li><a href="#faq">الأسئلة الشائعة</a></li></ul></div>
+<div><h2>روابط سريعة</h2><ul><li><a href="#booking">اطلب موعد</a></li><li><a href="tel:+201013430546">اتصل بالعيادة <bdi>01013430546</bdi></a></li><li><a href="#location">الموقع والاتجاهات</a></li><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="https://www.facebook.com/profile.php?id=100064147050756" rel="noopener noreferrer" target="_blank">صفحة العيادة على فيسبوك</a></li></ul></div>
 </div>
 <div class="wrap foot-bottom">عيادة البسمة لتقويم وزراعة الأسنان - الفشن، بني سويف</div>
 </footer>
