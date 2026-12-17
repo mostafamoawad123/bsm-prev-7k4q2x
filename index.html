@@ -311,30 +311,92 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 .fb-qr-txt span{color:#5a6474;font-size:13px;line-height:1.6}
 .fb-qr-txt .btn{margin-top:4px;align-self:flex-start;padding:10px 16px;font-size:14px}
 @media(max-width:520px){.fb-qr{flex-direction:column;align-items:flex-start}.fb-qr img{width:184px;height:184px}}
+
+/* ===== v10 layout pass ===== */
+:root{--sy:clamp(48px,6vw,84px);--head-h:66px}
+.site-head{top:0!important;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head-in{height:var(--head-h);gap:12px;display:flex;align-items:center;position:relative}
+.brand{display:inline-flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto;overflow:hidden}
+.brand img{width:40px;height:40px;border-radius:10px;flex:0 0 auto}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt strong{font-size:15.5px;font-weight:900;color:var(--navy);white-space:nowrap}
+.brand-txt span{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head-cta{display:inline-flex!important;flex:0 0 auto;margin-inline-start:auto;padding:10px 15px;font-size:13.5px;border-radius:12px;box-shadow:0 6px 16px rgba(11,75,216,.22)}
+.nav-toggle{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0;place-items:center;gap:4px;flex-direction:column;cursor:pointer}
+.nav-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:var(--navy)}
+.head-nav{display:none}
+@media(min-width:900px){
+  .nav-toggle{display:none}
+  .head-nav{display:flex;margin-inline-start:auto;gap:20px;font-size:14.5px;font-weight:700;color:#33456A}
+  .head-cta{margin-inline-start:18px}
+}
+@media(max-width:899px){
+  .nav-toggle{display:flex}
+  .head-nav{position:absolute;inset-inline:0;top:calc(var(--head-h) - 2px);display:none;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:10px;margin:0 16px}
+  .head-nav.open{display:flex}
+  .head-nav a{padding:12px 14px;border-radius:10px;font-size:15px;font-weight:700;color:#2C3E63}
+  .head-nav a:hover{background:var(--sky)}
+}
+.section{padding:var(--sy) 0!important}
+.hero{padding:calc(var(--sy) * .72) 0 calc(var(--sy) * .55)!important}
+section + section{border-top:1px solid rgba(221,231,247,.75)}
+#contact{border-top:1px solid rgba(221,231,247,.75)}
+.section-head{margin-bottom:clamp(22px,3vw,34px);max-width:62ch}
+.section-head .eyebrow,.hero .eyebrow{display:inline-flex!important;align-self:flex-start;width:auto;max-width:100%;padding:6px 13px;border-radius:999px;background:var(--sky);color:var(--brand);font-size:12.5px;font-weight:800;line-height:1.6}
+.section-head h2{font-size:clamp(23px,3.4vw,34px);line-height:1.25;margin-block:6px 8px}
+.section-head p{color:var(--muted);font-size:15.5px}
+/* contact */
+#contact .loc-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px}
+.contact-actions .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;font-size:14px;border-radius:12px;white-space:nowrap}
+.contact-actions .btn svg{width:17px;height:17px;flex:0 0 auto}
+.contact-rows{display:grid;gap:10px;margin-top:16px}
+.contact-row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14.5px;color:#2C3E63}
+.contact-row b{color:var(--navy);font-weight:800;font-size:13.5px}
+.contact-row .contact-number{font-weight:800}
+.contact-qr{display:flex;align-items:center;gap:14px;margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#F8FBFF}
+.contact-qr img{width:104px;height:104px;flex:0 0 auto;padding:6px;background:#fff;border:1px solid #E6ECF6;border-radius:10px}
+.contact-qr b{display:block;color:var(--navy);font-size:14px;margin-bottom:4px}
+.contact-qr span{color:var(--muted);font-size:13px;line-height:1.6}
+.directions-graphic{margin-top:4px}
+@media(min-width:900px){
+  #contact .loc-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;align-items:start;gap:26px}
+  .contact-qr img{width:132px;height:132px}
+}
+@media(max-width:520px){
+  .brand-txt{overflow:hidden}
+  .brand-txt strong{font-size:14px}
+  .brand-txt span{display:none}
+  .contact-actions .btn{flex:1 1 46%;justify-content:center}
+  .directions-graphic img{max-height:250px;object-fit:contain}
+  .contact-qr{gap:12px}
+  .contact-qr img{width:96px;height:96px}
+}
+.hero-media{aspect-ratio:16/11}
+@media(max-width:520px){.hero-media{aspect-ratio:4/3;border-radius:18px}}
+/* footer breathing room */
+.foot{padding-top:clamp(32px,4vw,48px)}
 </style>
 </head>
-<body data-preview-version="9">
+<body data-preview-version="10">
 <a class="skip" href="#main">انتقل للمحتوى</a><div class="ribbon">نسخة تجريبية للعرض فقط · المواعيد بتأكيد العيادة</div>
-<header class="site-head" id="top">
-<div class="wrap head-in">
-<a aria-label="عيادة البسمة" class="brand" href="#top">
+<header class="site-head" id="top"><div class="wrap head-in">
+<a aria-label="عيادة البسمة - الرئيسية" class="brand" href="#top">
 <img alt="" data-photo="logo" height="112" src="./clinic-brand.webp" width="112"/>
-<span class="brand-txt">
-<strong>عيادة البسمة</strong>
-<span>تقويم وزراعة الأسنان - الفشن</span>
-</span>
+<span class="brand-txt"><strong>عيادة البسمة</strong><span>تقويم وزراعة الأسنان · الفشن</span></span>
 </a>
-<nav aria-label="أقسام الموقع" class="head-nav">
+<nav aria-label="أقسام الموقع" class="head-nav" id="headNav">
 <a href="#about">عن العيادة</a>
 <a href="#services">الخدمات</a>
 <a href="#doctors">الأطباء</a>
 <a href="#hours">المواعيد</a>
-<a href="#location">الموقع</a>
+<a href="#contact">تواصل معنا</a>
 </nav>
-<a class="head-cta" href="#booking">
-<svg aria-hidden="true" fill="none" focusable="false" height="17" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24" width="17"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M8 3v4M16 3v4M3 11h18"></path></svg> اطلب موعد</a>
-</div>
-</header>
+<a class="head-cta" href="#booking">اطلب موعد</a>
+<button aria-controls="headNav" aria-expanded="false" aria-label="القائمة" class="nav-toggle" id="navToggle" type="button">
+<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+</button>
+</div></header>
 <main id="main" tabindex="-1"><section class="hero">
 <div class="wrap hero-grid">
 <div class="hero-copy">
@@ -443,23 +505,31 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 </section></form><div class="booking-direct"><a href="tel:+201013430546">اتصل بالعيادة <bdi>01013430546</bdi></a><a href="https://wa.me/201013430546" rel="noreferrer">افتح واتساب العيادة مباشرة</a></div>
 <noscript><p class="lead demo-noscript">تقدر <a href="https://wa.me/201013430546" rel="noreferrer">تتواصل على واتساب</a> أو <a href="tel:+201013430546">تتصل بالعيادة</a> لو تجهيز مسودة الطلب مش متاح.</p></noscript></div>
 </div>
-</section><section class="section" id="location" style="background:#fff;border-block:1px solid var(--line)">
+</section><section class="section" id="contact" style="background:#fff;border-block:1px solid var(--line)"><a id="location" tabindex="-1"></a>
 <div class="wrap">
 <div class="section-head reveal">
-<span class="eyebrow">الموقع</span>
-<h2>مكان العيادة</h2>
-<p>العنوان والمعالم اللي تساعدك توصل للعيادة.</p>
+<span class="eyebrow">التواصل</span>
+<h2>تواصل معنا</h2>
+<p>اتصل أو ابعت واتساب، تابعنا على فيسبوك، أو تعالى لنا في العيادة.</p>
 </div>
 <div class="loc-grid">
-<div class="loc-card reveal"><div class="loc-line"><div><b>المنطقة</b><span data-c="address_area">الفشن، بني سويف</span></div></div><div class="loc-line"><div><b>العنوان</b><span data-c="address_full">الفشن، شارع الإبراهيمية، برج السنوسي، بجوار بنك مصر وموقف مغاغة، الدور الرابع</span></div></div><div class="loc-line"><div><b>هاتف وواتساب الحجز</b><a class="contact-number" href="tel:+201013430546"><bdi>01013430546</bdi></a><a class="contact-number" href="https://wa.me/201013430546" rel="noreferrer">واتساب العيادة</a></div></div><div class="loc-actions"><a class="btn btn-call" href="https://wa.me/201013430546" rel="noreferrer">اسأل العيادة عن الاتجاهات</a></div><div class="fb-qr">
-<img alt="كود QR لصفحة عيادة البسمة على فيسبوك" height="180" loading="lazy" src="./fb-qr.png" width="180"/>
-<div class="fb-qr-txt">
-<b>صفحتنا على فيسبوك</b>
-<span>امسح الكود وتابع صفحتنا على فيسبوك</span>
-<a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=100064147050756" rel="noopener noreferrer" target="_blank">صفحتنا على فيسبوك</a>
+<div class="loc-card reveal"><div class="contact-actions">
+<a class="btn btn-primary" href="tel:+201013430546"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>اتصل بالعيادة</a>
+<a class="btn btn-wa" href="https://wa.me/201013430546" rel="noreferrer"><svg aria-hidden="true" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.34-1.4c1.44.78 3.06 1.2 4.7 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.47 2 12.04 2zm5.75 13.98c-.24.68-1.4 1.3-1.93 1.35-.53.06-1.02.08-1.76-.11-.44-.11-1.02-.3-1.76-.6-3.1-1.34-5.13-4.47-5.28-4.68-.16-.2-1.27-1.7-1.27-3.24 0-1.54.8-2.3 1.09-2.6.28-.3.62-.38.83-.38.2 0 .41 0 .59.01.19.01.44-.07.69.52.24.6.83 2.06.9 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.75 1.24 1.61 2.01 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.3.39-.24.66-.14.27.1 1.72.81 2.01.96.3.15.5.22.57.34.07.13.07.75-.17 1.44z"></path></svg>واتساب</a>
+<a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=100064147050756" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"></path></svg>صفحتنا على فيسبوك</a>
+</div>
+<div class="contact-rows">
+<div class="contact-row"><b>التليفون وواتساب الحجز</b><a class="contact-number" href="tel:+201013430546"><bdi>01013430546</bdi></a></div>
+<div class="contact-row"><b>العنوان</b><span data-c="address_full">الفشن، شارع الإبراهيمية، برج السنوسي، بجوار بنك مصر وموقف مغاغة، الدور الرابع</span></div>
+</div>
+<div class="contact-qr">
+<img alt="كود QR لصفحة عيادة البسمة على فيسبوك" height="360" loading="lazy" src="./fb-qr.png" width="360"/>
+<div>
+<b>امسح الكود وتابع صفحتنا على فيسبوك</b>
+<span>الكود بيفتح صفحة العيادة على فيسبوك على طول.</span>
 </div>
 </div></div>
-<figure aria-labelledby="directions-caption" class="directions-graphic">
+<figure aria-labelledby="directions-caption" class="directions-graphic reveal">
 <img alt="صورة توضح موقع عيادة البسمة بين موقف مغاغة وبنك مصر على شارع الإبراهيمية." data-photo="directions" decoding="async" height="793" loading="lazy" sizes="(min-width: 1160px) 690px, (min-width: 780px) 60vw, calc(100vw - 32px)" src="./clinic-directions.webp" srcset="./clinic-directions-680.webp 680w, ./clinic-directions.webp 1250w" width="1250"/>
 <figcaption class="directions-caption" id="directions-caption">
 <strong>عنوان العيادة</strong>
@@ -777,5 +847,18 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
     .catch(() => {});
 })();
 </script>
-</body>
+<script>
+(() => {
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('headNav');
+  if (!toggle || !nav) return;
+  const close = () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', (event) => { if (event.target.closest('a')) close(); });
+  window.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+})();
+</script></body>
 </html>
