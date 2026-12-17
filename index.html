@@ -288,9 +288,18 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 
 .booking-status{background:#fff5e7;color:#693000;border-radius:12px;padding:10px 14px;font-size:14px}
 #f-day,#f-slot{min-width:0}
+
+.directions-graphic{margin:0;min-width:0;overflow:hidden;align-self:start;border-radius:var(--radius);border:1px solid #e2bc36;box-shadow:var(--shadow);background:#fffef1}
+.directions-graphic img{width:100%;height:auto;display:block}
+.directions-caption{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .75rem;padding:12px 16px;border-top:3px solid #edc435;background:#fffef1;color:#112758;font-size:14px;font-weight:800;line-height:1.7}
+.directions-caption strong{color:#8d153b;white-space:nowrap}
+.floor-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:#8d153b;color:#fff3a3;white-space:nowrap}
+#location .loc-grid{grid-template-columns:minmax(0,1fr)}
+#location .loc-card{align-self:start}
+@media(min-width:780px){#location .loc-grid{grid-template-columns:minmax(0,.83fr) minmax(0,1.34fr);align-items:start}}
 </style>
 </head>
-<body data-preview-version="5">
+<body data-preview-version="6">
 <a class="skip" href="#main">انتقل للمحتوى</a><div class="ribbon">نسخة تجريبية للعرض فقط · المواعيد بتأكيد العيادة</div>
 <header class="site-head" id="top">
 <div class="wrap head-in">
@@ -428,10 +437,14 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 <p>العنوان والمعالم اللي تساعدك توصل للعيادة.</p>
 </div>
 <div class="loc-grid">
-<div class="loc-card reveal"><div class="loc-line"><div><b>المنطقة</b><span>الفشن، بني سويف</span></div></div><div class="loc-line"><div><b>العنوان</b><span>الفشن، شارع الإبراهيمية، برج السنوسي، بجوار بنك مصر وموقف مغاغة، الدور الرابع</span></div></div><div class="loc-line"><div><b>هاتف وواتساب الحجز</b><a class="contact-number" href="tel:+201013430546"><bdi>01013430546</bdi></a><a class="contact-number" href="https://wa.me/201013430546" rel="noreferrer">واتساب العيادة</a></div></div></div>
-<div class="map-panel reveal">
-<div class="map-inner"><b>برج السنوسي</b><span>على شارع الإبراهيمية، بجوار بنك مصر وموقف مغاغة.</span><a class="btn btn-call" href="https://wa.me/201013430546" rel="noreferrer">اسأل العيادة عن الاتجاهات</a></div>
-</div>
+<div class="loc-card reveal"><div class="loc-line"><div><b>المنطقة</b><span>الفشن، بني سويف</span></div></div><div class="loc-line"><div><b>العنوان</b><span>الفشن، شارع الإبراهيمية، برج السنوسي، بجوار بنك مصر وموقف مغاغة، الدور الرابع</span></div></div><div class="loc-line"><div><b>هاتف وواتساب الحجز</b><a class="contact-number" href="tel:+201013430546"><bdi>01013430546</bdi></a><a class="contact-number" href="https://wa.me/201013430546" rel="noreferrer">واتساب العيادة</a></div></div><div class="loc-actions"><a class="btn btn-call" href="https://wa.me/201013430546" rel="noreferrer">اسأل العيادة عن الاتجاهات</a></div></div>
+<figure aria-labelledby="directions-caption" class="directions-graphic">
+<img alt="صورة توضح موقع عيادة البسمة بين موقف مغاغة وبنك مصر على شارع الإبراهيمية." decoding="async" height="793" loading="lazy" sizes="(min-width: 1160px) 690px, (min-width: 780px) 60vw, calc(100vw - 32px)" src="./clinic-directions.webp" srcset="./clinic-directions-680.webp 680w, ./clinic-directions.webp 1250w" width="1250"/>
+<figcaption class="directions-caption" id="directions-caption">
+<strong>عنوان العيادة</strong>
+<span>الفشن، شارع الإبراهيمية، برج السنوسي، بجوار بنك مصر وموقف مغاغة</span>
+<span class="floor-badge">الدور الرابع</span>
+</figcaption></figure>
 </div>
 </div>
 </section><section class="section review-section" id="reviews"><div class="wrap"><div class="section-head"><span class="eyebrow">آراء المرضى</span><h2>تجارب مع العيادة</h2></div><div class="about-card"><p>مفيش تقييمات منشورة في النسخة دي. القسم هيتحدّث بعد اعتماد تقييمات حقيقية.</p></div></div></section><section class="section" id="faq">
