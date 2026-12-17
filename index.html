@@ -285,9 +285,12 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 .form>.field{align-content:start}
 @media(min-width:680px){#services .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1024px){#services .cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.booking-status{background:#fff5e7;color:#693000;border-radius:12px;padding:10px 14px;font-size:14px}
+#f-day,#f-slot{min-width:0}
 </style>
 </head>
-<body data-preview-version="4">
+<body data-preview-version="5">
 <a class="skip" href="#main">انتقل للمحتوى</a><div class="ribbon">نسخة تجريبية للعرض فقط · المواعيد بتأكيد العيادة</div>
 <header class="site-head" id="top">
 <div class="wrap head-in">
@@ -383,7 +386,7 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 <div class="section-head reveal">
 <span class="eyebrow">المواعيد</span>
 <h2>مواعيد العمل</h2>
-<p>المواعيد الموضحة نموذج للعرض، مش جدول مؤكد للزيارة.</p>
+<p>من السبت للخميس، من ٢ العصر لحد ١١ بالليل. الجمعة إجازة.</p>
 </div>
 <ul class="hours reveal" id="hours-table">
 <li class="hrow" data-day="6"><span class="d">السبت</span><span class="t">٢:٠٠ م - ١١:٠٠ م</span></li>
@@ -392,26 +395,24 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 <li class="hrow" data-day="2"><span class="d">الثلاثاء</span><span class="t">٢:٠٠ م - ١١:٠٠ م</span></li>
 <li class="hrow" data-day="3"><span class="d">الأربعاء</span><span class="t">٢:٠٠ م - ١١:٠٠ م</span></li>
 <li class="hrow" data-day="4"><span class="d">الخميس</span><span class="t">٢:٠٠ م - ١١:٠٠ م</span></li>
-<li class="hrow closed" data-day="5"><span class="d">الجمعة</span><span class="t">مغلق</span></li>
-<li class="hours-note">مواعيد العمل الرسمية قيد التأكيد.</li>
+<li class="hrow closed" data-day="5"><span class="d">الجمعة</span><span class="t">إجازة</span></li>
+<li class="hours-note">اختيار وقت مفضّل مش حجز مؤكد. العيادة بترد عليك على واتساب لتأكيد الميعاد.</li>
 </ul>
 </div>
 </section><section class="section" id="booking">
 <div class="wrap">
 <div class="booking reveal">
 <span class="eyebrow">الحجز</span>
-<h2>اطلب موعد</h2><p class="lead" id="booking-note">اختار الخدمة والوقت اللي يناسبك. الطلب بيكون من خلال واتساب، والموعد بيتأكد لما العيادة ترد عليك.</p>
-<form aria-describedby="booking-note" class="form" hidden="" id="bookForm">
+<h2>اطلب موعد</h2><p class="lead" id="booking-note">اختار الخدمة والوقت المفضّل خلال مواعيد العمل. الطلب بيكون من خلال واتساب، والموعد بيتأكد لما العيادة ترد عليك.</p>
+<form aria-describedby="booking-note" class="form" data-excluded-weekday="5" data-from-minute="840" data-until-minute="1380" hidden="" id="bookForm">
 <div class="field">
 <label for="f-service">الخدمة</label>
 <select id="f-service" required=""><option selected="" value="">اختار الخدمة</option><option value="orthodontics">تقويم الأسنان</option><option value="implants">زراعة الأسنان</option><option value="crowns-bridges">تركيبات الأسنان</option><option value="root-canal">علاج العصب</option><option value="fillings">علاج التسوس والحشوات</option><option value="cleaning">تنظيف وتلميع الأسنان</option><option value="extraction">خلع الأسنان</option><option value="emergency">حالات طوارئ الأسنان</option><option value="children">طب أسنان الأطفال</option><option value="whitening">تبييض الأسنان</option><option value="cosmetics">ابتسامة هوليوود وتجميل الأسنان</option><option value="gum">علاج أمراض اللثة وتثبيت الأسنان</option><option value="other">استفسار عام</option></select>
 </div>
-<div class="field"><label for="f-day">التاريخ المفضّل <span class="optional">(اختياري)</span></label><input aria-describedby="day-note" dir="ltr" id="f-day" type="date"/><small id="day-note">سيبه فاضي لو بتحب أقرب موعد متاح.</small></div>
-<fieldset class="field full"><legend>الفترة المفضّلة</legend>
-<div class="pills"><label class="pill"><input checked="" name="slot" type="radio" value="أي وقت"/><span>أي وقت</span></label><label class="pill"><input name="slot" type="radio" value="بعد الظهر"/><span>بعد الظهر</span></label><label class="pill"><input name="slot" type="radio" value="المساء"/><span>المساء</span></label></div>
-</fieldset>
+<div class="field"><label for="f-day">اليوم المفضّل <span class="optional">(اختياري)</span></label><select aria-describedby="day-note" id="f-day"><option value="">أقرب يوم متاح</option></select><small id="day-note">تقدر تختار من الأيام المعروضة أو تسأل العيادة عن يوم تاني.</small></div>
+<div class="field full"><label for="f-slot">الوقت المفضّل <span class="optional">(اختياري)</span></label><select aria-describedby="slot-note" id="f-slot"><option value="">أي وقت خلال مواعيد العمل</option></select><small id="slot-note">اختيارك مجرد تفضيل، مش موعد متاح مؤكد.</small></div>
 <div class="full"><button class="btn btn-primary" id="reviewBtn" type="submit">راجع رسالة طلب الموعد</button></div>
-<section aria-labelledby="review-title" class="request-review full" hidden="" id="review">
+<p class="full booking-status" hidden="" id="booking-status" role="status"></p><section aria-labelledby="review-title" class="request-review full" hidden="" id="review">
 <h3 id="review-title" tabindex="-1">راجع الرسالة قبل فتح واتساب</h3>
 <p class="draft" id="draft"></p>
 <p class="smallnote">هيتفتح واتساب بمسودة. اضغط إرسال جوّه واتساب واستنّى تأكيد العيادة. ما تبعتش معلومات طبية في الرسالة.</p>
@@ -442,7 +443,7 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
 <div class="faq reveal">
 <details>
 <summary>إيه مواعيد العمل؟ <span aria-hidden="true" class="plus">+</span></summary>
-<p>مواعيد العمل الرسمية لسه قيد التأكيد. الجدول فوق للعرض بس.</p>
+<p>من السبت للخميس، من ٢ العصر لحد ١١ بالليل. الجمعة إجازة.</p>
 </details>
 <details>
 <summary>إزاي أحجز موعد؟ <span aria-hidden="true" class="plus">+</span></summary>
@@ -491,14 +492,48 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
   const service = $('#f-service');
   const day = $('#f-day');
   const review = $('#review');
-  const cairoDate = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit'});
+  const slot = $('#f-slot');
+  const status = $('#booking-status');
+  const cairoTime = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
   const arabicDate = new Intl.DateTimeFormat('ar-EG', {timeZone:'UTC', weekday:'long', day:'numeric', month:'long', year:'numeric'});
-  function updateMinDate() {
-    const parts = Object.fromEntries(cairoDate.formatToParts(new Date()).map(({type,value}) => [type,value]));
-    day.min = `${parts.year}-${parts.month}-${parts.day}`;
+  const arabicTime = new Intl.DateTimeFormat('ar-EG', {timeZone:'UTC', hour:'numeric', minute:'2-digit', hour12:true});
+  const first = Number(form.dataset.fromMinute);
+  const closing = Number(form.dataset.untilMinute);
+  const excluded = Number(form.dataset.excludedWeekday);
+  function cairoNow() {
+    const p = Object.fromEntries(cairoTime.formatToParts(new Date()).map(({type,value}) => [type,value]));
+    return {iso:`${p.year}-${p.month}-${p.day}`, minute:Number(p.hour)*60+Number(p.minute)};
   }
-  updateMinDate();
-  day.addEventListener('focus', updateMinDate);
+  function possibleTimes(iso, now) {
+    const times = [];
+    for (let minute=first; minute<closing; minute+=30) {
+      if (iso !== now.iso || minute > now.minute) times.push(minute);
+    }
+    return times;
+  }
+  function refreshChoices() {
+    const dayWanted=day.value, slotWanted=slot.value;
+    const now=cairoNow();
+    const start = new Date(now.iso+'T12:00:00Z');
+    const days=[new Option('أقرب يوم متاح','')];
+    for (let offset=0; offset<30; offset++) {
+      const date = new Date(start);
+      date.setUTCDate(date.getUTCDate()+offset);
+      if (date.getUTCDay()===excluded) continue;
+      const iso=date.toISOString().slice(0,10);
+      if (possibleTimes(iso,now).length) days.push(new Option(arabicDate.format(date),iso));
+    }
+    day.replaceChildren(...days);
+    day.value=days.some((o)=>o.value===dayWanted)?dayWanted:'';
+    const slots=[new Option('أي وقت خلال مواعيد العمل','')];
+    for (const minute of possibleTimes(day.value,now)) {
+      slots.push(new Option(arabicTime.format(new Date(minute*60000)),String(minute)));
+    }
+    slot.replaceChildren(...slots);
+    slot.value=slots.some((o)=>o.value===slotWanted)?slotWanted:'';
+    return { dayReset: dayWanted!==day.value, slotReset: slotWanted!==slot.value };
+  }
+  refreshChoices();
   const fallback = $('#waFallback');
   function onScroll() {
     heading.classList.toggle('is-stuck', window.scrollY > 8);
@@ -512,14 +547,22 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
   }
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    updateMinDate();
+    const changed=refreshChoices();
     if (!form.reportValidity()) return;
-    const slot = form.querySelector('input[name="slot"]:checked').value;
-    const date = day.value ? arabicDate.format(new Date(day.value + 'T12:00:00Z')) : 'أقرب موعد متاح';
+    if (changed.dayReset || changed.slotReset) {
+      clearReview();
+      status.textContent='التاريخ أو الوقت اللي اخترته فات. اختار وقت تاني قبل مراجعة الرسالة.';
+      status.hidden=false;
+      (changed.dayReset ? day : slot).focus();
+      return;
+    }
+    status.hidden=true;
+    const date = day.selectedOptions[0].textContent;
+    const time = slot.selectedOptions[0].textContent;
     const text = ['طلب موعد - عيادة البسمة',
       'الخدمة: ' + service.selectedOptions[0].textContent,
       'التاريخ المفضّل: ' + date,
-      'الفترة المفضّلة: ' + slot].join('\n');
+      'الوقت المفضّل: ' + time].join('\n');
     $('#draft').textContent = text;
     const url = new URL('https://wa.me/' + clinicNumber);
     url.search = '?text=' + encodeURIComponent(text);
@@ -527,7 +570,11 @@ fieldset.field{margin:0;padding:0;border:0;min-width:0}
     review.hidden = false;
     $('#review-title').focus();
   });
-  form.addEventListener('change', clearReview);
+  form.addEventListener('change', (event) => {
+    clearReview();
+    status.hidden=true;
+    if (event.target===day) refreshChoices();
+  });
   $('#editBtn').addEventListener('click', () => {
     service.focus();
     clearReview();
