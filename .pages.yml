@@ -3,8 +3,8 @@
 media:
   - name: images
     label: صور العيادة
-    input: uploads
-    output: /uploads
+    input: .
+    output: /
     categories: [image]
     rename: safe
     maxsize: 5MB
