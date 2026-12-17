@@ -1,0 +1,241 @@
+# إعداد محرر المحتوى (Pages CMS).
+# بيوصف بس الملفات والحقول اللي الدكتور يقدر يعدّلها، ومش بيغيّر شكل الموقع ولا طريقة نشره.
+media:
+  - name: images
+    label: صور العيادة
+    input: .
+    output: /
+    extensions: [jpg, jpeg, png, webp, avif, heic, heif]
+    rename: safe
+    maxsize: 5MB
+
+content:
+  - name: clinic
+    label: بيانات العيادة
+    icon: Building03
+    type: file
+    path: clinic.json
+    operations: false
+    fields:
+      - name: contact
+        label: التليفون والواتساب وفيسبوك
+        type: object
+        fields:
+          - name: phone_display
+            label: رقم التليفون اللي يظهر في الصفحة
+            type: string
+            required: true
+            pattern: '^[0-9]{8,15}$'
+            description: 'أرقام إنجليزي بدون مسافات، مثال: 01013430546'
+          - name: phone_tel
+            label: رقم الاتصال (بصيغة دولية)
+            type: string
+            required: true
+            pattern: '^\+[0-9]{10,15}$'
+            description: 'مثال: +201013430546'
+          - name: whatsapp
+            label: رقم واتساب (بصيغة دولية بدون +)
+            type: string
+            required: true
+            pattern: '^[0-9]{10,15}$'
+            description: 'مثال: 201013430546'
+          - name: facebook
+            label: رابط صفحة الفيسبوك
+            type: string
+            pattern: '^https://www\.facebook\.com/.+$'
+      - name: address
+        label: العنوان
+        type: object
+        fields:
+          - name: area
+            label: المنطقة
+            type: string
+            required: true
+          - name: street
+            label: الشارع والعمارة
+            type: string
+            required: true
+          - name: landmark
+            label: العلامات المميزة
+            type: string
+            required: true
+          - name: floor
+            label: الدور
+            type: string
+            required: true
+          - name: full
+            label: العنوان كامل زي ما يظهر في الموقع
+            type: text
+            required: true
+      - name: hours
+        label: المواعيد
+        type: object
+        fields:
+          - name: open
+            label: بداية العمل
+            type: select
+            required: true
+            options:
+              values:
+                - {value: "08:00", label: "8:00 ص (08:00)"}
+                - {value: "08:30", label: "8:30 ص (08:30)"}
+                - {value: "09:00", label: "9:00 ص (09:00)"}
+                - {value: "09:30", label: "9:30 ص (09:30)"}
+                - {value: "10:00", label: "10:00 ص (10:00)"}
+                - {value: "10:30", label: "10:30 ص (10:30)"}
+                - {value: "11:00", label: "11:00 ص (11:00)"}
+                - {value: "11:30", label: "11:30 ص (11:30)"}
+                - {value: "12:00", label: "12:00 م (12:00)"}
+                - {value: "12:30", label: "12:30 م (12:30)"}
+                - {value: "13:00", label: "1:00 م (13:00)"}
+                - {value: "13:30", label: "1:30 م (13:30)"}
+                - {value: "14:00", label: "2:00 م (14:00)"}
+                - {value: "14:30", label: "2:30 م (14:30)"}
+                - {value: "15:00", label: "3:00 م (15:00)"}
+                - {value: "15:30", label: "3:30 م (15:30)"}
+                - {value: "16:00", label: "4:00 م (16:00)"}
+                - {value: "16:30", label: "4:30 م (16:30)"}
+                - {value: "17:00", label: "5:00 م (17:00)"}
+                - {value: "17:30", label: "5:30 م (17:30)"}
+                - {value: "18:00", label: "6:00 م (18:00)"}
+                - {value: "18:30", label: "6:30 م (18:30)"}
+                - {value: "19:00", label: "7:00 م (19:00)"}
+                - {value: "19:30", label: "7:30 م (19:30)"}
+                - {value: "20:00", label: "8:00 م (20:00)"}
+                - {value: "20:30", label: "8:30 م (20:30)"}
+                - {value: "21:00", label: "9:00 م (21:00)"}
+                - {value: "21:30", label: "9:30 م (21:30)"}
+                - {value: "22:00", label: "10:00 م (22:00)"}
+                - {value: "22:30", label: "10:30 م (22:30)"}
+                - {value: "23:00", label: "11:00 م (23:00)"}
+                - {value: "23:30", label: "11:30 م (23:30)"}
+          - name: close
+            label: نهاية العمل
+            type: select
+            required: true
+            options:
+              values:
+                - {value: "08:00", label: "8:00 ص (08:00)"}
+                - {value: "08:30", label: "8:30 ص (08:30)"}
+                - {value: "09:00", label: "9:00 ص (09:00)"}
+                - {value: "09:30", label: "9:30 ص (09:30)"}
+                - {value: "10:00", label: "10:00 ص (10:00)"}
+                - {value: "10:30", label: "10:30 ص (10:30)"}
+                - {value: "11:00", label: "11:00 ص (11:00)"}
+                - {value: "11:30", label: "11:30 ص (11:30)"}
+                - {value: "12:00", label: "12:00 م (12:00)"}
+                - {value: "12:30", label: "12:30 م (12:30)"}
+                - {value: "13:00", label: "1:00 م (13:00)"}
+                - {value: "13:30", label: "1:30 م (13:30)"}
+                - {value: "14:00", label: "2:00 م (14:00)"}
+                - {value: "14:30", label: "2:30 م (14:30)"}
+                - {value: "15:00", label: "3:00 م (15:00)"}
+                - {value: "15:30", label: "3:30 م (15:30)"}
+                - {value: "16:00", label: "4:00 م (16:00)"}
+                - {value: "16:30", label: "4:30 م (16:30)"}
+                - {value: "17:00", label: "5:00 م (17:00)"}
+                - {value: "17:30", label: "5:30 م (17:30)"}
+                - {value: "18:00", label: "6:00 م (18:00)"}
+                - {value: "18:30", label: "6:30 م (18:30)"}
+                - {value: "19:00", label: "7:00 م (19:00)"}
+                - {value: "19:30", label: "7:30 م (19:30)"}
+                - {value: "20:00", label: "8:00 م (20:00)"}
+                - {value: "20:30", label: "8:30 م (20:30)"}
+                - {value: "21:00", label: "9:00 م (21:00)"}
+                - {value: "21:30", label: "9:30 م (21:30)"}
+                - {value: "22:00", label: "10:00 م (22:00)"}
+                - {value: "22:30", label: "10:30 م (22:30)"}
+                - {value: "23:00", label: "11:00 م (23:00)"}
+                - {value: "23:30", label: "11:30 م (23:30)"}
+          - name: closed_weekday
+            label: يوم الإجازة
+            type: select
+            required: true
+            description: 'الحجز مش بيعرض اليوم ده خالص.'
+            options:
+              values:
+                - {value: "6", label: "السبت"}
+                - {value: "0", label: "الأحد"}
+                - {value: "1", label: "الاثنين"}
+                - {value: "2", label: "الثلاثاء"}
+                - {value: "3", label: "الأربعاء"}
+                - {value: "4", label: "الخميس"}
+                - {value: "5", label: "الجمعة"}
+          - name: summary
+            label: جملة المواعيد اللي فوق الجدول
+            type: text
+            required: true
+      - name: notes
+        label: الملاحظات
+        type: object
+        fields:
+          - name: hours_note
+            label: الملاحظة اللي تحت جدول المواعيد
+            type: text
+          - name: booking_note
+            label: الجملة اللي فوق نموذج الحجز
+            type: text
+      - name: services
+        label: الخدمات (١٢ خدمة)
+        type: object
+        list:
+          min: 12
+          max: 12
+          collapsible:
+            collapsed: true
+            summary: '{index}. {name}'
+        fields:
+          - name: key
+            type: string
+            hidden: true
+          - name: name
+            label: اسم الخدمة
+            type: string
+            required: true
+          - name: description
+            label: وصف الخدمة
+            type: string
+            required: true
+      - name: doctors
+        label: الأطباء
+        type: object
+        list:
+          min: 2
+          max: 2
+          collapsible:
+            collapsed: true
+            summary: '{index}. {name}'
+        fields:
+          - name: name
+            label: الاسم
+            type: string
+            required: true
+            description: 'مثال: د. جمال معوض'
+          - name: title
+            label: التخصص أو اللقب
+            type: string
+            required: true
+            description: 'مثال: طبيب أسنان'
+      - name: photos
+        label: الصور
+        type: object
+        fields:
+          - name: hero
+            label: صورة الواجهة
+            type: image
+            options:
+              media: images
+          - name: logo
+            label: اللوجو
+            type: image
+            options:
+              media: images
+          - name: directions
+            label: صورة العنوان
+            type: image
+            options:
+              media: images
+
+settings:
+  content:
+    merge: true
