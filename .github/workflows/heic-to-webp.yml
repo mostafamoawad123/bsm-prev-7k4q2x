@@ -1,0 +1,42 @@
+name: Convert phone photos to webp
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.heic"
+      - "**.HEIC"
+      - "**.heif"
+      - "**.HEIF"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: heic-to-webp
+  cancel-in-progress: true
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow with HEIF support
+        run: pip install --quiet pillow pillow-heif
+      - name: Convert phone photos
+        run: python tools/heic2webp.py
+      - name: Commit the converted photos
+        run: |
+          git config user.name "clinic-photo-bot"
+          git config user.email "clinic-photo-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to convert."
+          else
+            git commit -m "Convert phone photos to webp for the site"
+            git push
+          fi
