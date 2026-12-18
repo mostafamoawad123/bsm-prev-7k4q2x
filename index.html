@@ -394,9 +394,17 @@ section + section{border-top:1px solid rgba(221,231,247,.75)}
 @media(max-width:520px){.hero-media{aspect-ratio:4/3;border-radius:18px}}
 /* footer breathing room */
 .foot{padding-top:clamp(32px,4vw,48px)}
+/* شاشة الكمبيوتر: نستخدم عرض الشاشة */
+@media(min-width:1280px){
+  .wrap{width:min(1400px,100% - 80px)}
+  .hero-grid{gap:56px}
+  .section-head{max-width:70ch}
+  #hours .hours{max-width:760px;margin-inline-start:0;margin-inline-end:auto}
+  .booking .form{max-width:1040px;margin-inline:auto}
+}
 </style>
 </head>
-<body data-preview-version="20">
+<body data-preview-version="21">
 <a class="skip" href="#main">انتقل للمحتوى</a>
 <header class="site-head" id="top"><div class="wrap head-in">
 <a aria-label="عيادة البسمة - الرئيسية" class="brand" href="#top">
